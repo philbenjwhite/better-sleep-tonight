@@ -115,10 +115,11 @@ test.describe("skipping", () => {
   /**
    * Skip on the summary jumps to the ask, it does not advance.
    *
-   * The segment runs about twenty seconds, most of it the lead-in to the ask,
+   * The segment runs about thirty seconds, most of it the lead-in to the ask,
    * so the skip is worth having there. But the step exists to take an address,
-   * so the skip seeks to the closing cue and lets Ashley ask, and withdraws
-   * itself once she does.
+   * so the skip seeks to the ask itself and lets Ashley make it, and withdraws
+   * itself once she does. The ask is no longer the closing cue: the rest-test
+   * offer follows it, and a skip to the last cue would jump past the ask.
    */
   test("skip on the summary fast-forwards to the email ask", async ({
     page,
@@ -128,12 +129,14 @@ test.describe("skipping", () => {
     await expect(skipButton(page)).toBeVisible({ timeout: 30_000 });
     await skipButton(page).click();
 
-    // Still on the summary, now on the ask: the closing cue opens at 11.80s.
+    // Still on the summary, now on the ask: it opens at 16.55s, and the offer
+    // after it at 24.10s.
     const time = await page
       .locator("video")
       .first()
       .evaluate((v) => (v as HTMLVideoElement).currentTime);
-    expect(time).toBeGreaterThanOrEqual(11.7);
+    expect(time).toBeGreaterThanOrEqual(16.5);
+    expect(time).toBeLessThan(24.1);
     await expect(
       page
         .locator('p[class*="SpeechBubbleSequence_text"]')

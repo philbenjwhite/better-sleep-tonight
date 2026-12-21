@@ -262,7 +262,7 @@
       "stepId": "video-step-1",
       "internalName": "Summary Video",
       "video": "/videos/ashley/ashley-2.mp4",
-      "script": "Did you know that many sleep problems start with an ageing or unsupportive mattress?\n\nOur bodies change over the years, but our mattress usually doesn't.\n\nIf it's been 7 to 10 years since you changed your mattress, maybe it's time to swap it out.\n\nLeave me your email address, and I'll send over a personalized sleep report with a shortlist of mattresses that match your profile.",
+      "script": "Did you know that many sleep problems start with an ageing or unsupportive mattress?\n\nOur bodies change over the years, but our mattress usually doesn't.\n\nIf it's been 7 to 10 years since you changed your mattress, maybe it's time to swap it out.\n\nLeave me your email address, and I'll send over a personalized sleep report with a short list of mattresses that match your sleep profile.\n\nYou can book your mattress rest test straight from that email at your nearest Ashley store, and you'll also receive a $200 discount!",
       "_template": "videoStep"
     },
     {

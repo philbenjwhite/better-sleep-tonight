@@ -421,8 +421,15 @@ function HomeContent() {
     like a hole. capturedEmail now seeds the field instead of removing it.
   */
   const isEmailAskStep = currentStep?.stepId === EMAIL_CAPTURE_ON_STEP;
+  /*
+    The cue where Ashley asks for the address. Since the December recording it
+    is no longer the last one: the $200 rest-test offer follows it, and Skip
+    landing there would jump past the ask. Found by its words, falling back to
+    the last cue for a recording that ends on the ask.
+  */
   const emailAskCue = isEmailAskStep
-    ? videoSubtitleCues[videoSubtitleCues.length - 1]
+    ? (videoSubtitleCues.find((cue) => /email address/i.test(cue.text)) ??
+      videoSubtitleCues[videoSubtitleCues.length - 1])
     : undefined;
   const isBeforeEmailAsk =
     emailAskCue !== undefined && currentTime < emailAskCue.startTime;
