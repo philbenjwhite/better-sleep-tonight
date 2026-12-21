@@ -61,10 +61,12 @@ const EMAIL_CAPTURE_ON_STEP = "video-step-1";
 const EMAIL_CAPTURE_STEP_ID = "email-capture";
 
 /**
- * What Ashley does once the closing segment ends: a 7.6s loop in which she
- * waves, touches her glasses and settles back into her idle pose. The cut
- * point is the frame where her pose meets the loop's first, so it repeats
- * without a jump. The thank-you page keeps the plain idle loop.
+ * What Ashley does once the closing segment ends: a 6.1s loop in which she
+ * waves, touches her glasses and settles back into her idle pose. It was
+ * generated from the closing take's last frame, which the closing segment
+ * holds as it ends, so the hand-off does not jump. Its last half second
+ * blends toward its first frame, so it repeats without one either. The
+ * thank-you page keeps the plain idle loop.
  */
 const CLOSING_LOOP_SRC = "/videos/ashley/ashley-closing-loop.mp4";
 
