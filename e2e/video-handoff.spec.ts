@@ -120,7 +120,7 @@ test("holds the outgoing frame while the next segment loads", async ({
  * cue is the closing one. The context only learns a position from timeupdate,
  * so between the src assignment and the new segment's first event there is a
  * window where the value on offer belongs to the segment that just finished.
- * The intro runs 22.6s. When this was found the summary ran 12.35s, so that
+ * The intro runs 27.3s. When this was found the summary ran 12.35s, so that
  * stale value sat past the end of the incoming file rather than merely past its
  * last cue: the summary opened on its closing line and offered its CTA
  * while Ashley was still on her first sentence. The shorter segment the email
@@ -199,8 +199,8 @@ test("opens the incoming segment on its first cue, not the outgoing one's last",
     if (frame.segment === "ashley-2.mp4") {
       if (frame.line) lines.push(frame.line);
       // The closing cue opens at 24.10s; a CTA before it is one the stale clock
-      // brought forward. The summary now runs 32s, so a stale 22.6s lands inside
-      // it, on the ask, and the first-line check below is what catches that.
+      // brought forward. The summary now runs 32s, so a stale 27.3s lands inside
+      // it, on the offer, and the first-line check below is what catches that.
       if (frame.cta && (frame.time ?? Infinity) < 24.09) ctaWhileSpeaking = true;
     }
     await page.waitForTimeout(100);
