@@ -89,9 +89,9 @@
    */
   background: linear-gradient(
     to top,
-    rgb(255, 251, 248) 0%,
-    rgb(255, 251, 248) 62%,
-    rgba(255, 251, 248, 0) 100%
+    rgb(251, 249, 246) 0%,
+    rgb(251, 249, 246) 62%,
+    rgba(251, 249, 246, 0) 100%
   );
 }
 
@@ -108,7 +108,7 @@
  * fade back, and the results step never sees this at all.
  */
 .withNav.withAvatar {
-  background: rgb(255, 251, 248);
+  background: rgb(251, 249, 246);
 }
 
 .withNav .footerContent {
