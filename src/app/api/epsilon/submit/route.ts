@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import {
   getAccessToken,
   EPSILON_RECORDS_URL,
@@ -173,10 +173,15 @@ export async function POST(request: NextRequest) {
     console.log(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`);
 
     // ── RTM: Trigger follow-up email ────────────────────────
-    // Fire-and-forget — don't block the user response
-    sendRtmMessage(payload.email, token, ouid).catch((err) => {
-      console.error("[Epsilon RTM] Failed to send:", err);
-    });
+    // After the response, so it never holds up the user, but inside after()
+    // so the platform keeps the function alive until the send completes. A
+    // bare promise left running past the response can be frozen mid-request:
+    // production logged the PUT going out and never its result.
+    after(() =>
+      sendRtmMessage(payload.email, token, ouid).catch((err) => {
+        console.error("[Epsilon RTM] Failed to send:", err);
+      }),
+    );
 
     return NextResponse.json({ success: true, result });
   } catch (error) {
